@@ -129,7 +129,7 @@ STUDY MATERIAL:
         }
     ]
     for msg in history[-6:]:
-        messages.append({"role": msg["role"], "content": msg["content"]})
+        messages.append({"role": msg.get("role", "user"), "content": msg.get("content", "")})
     messages.append({"role": "user", "content": question})
 
     response = _get_client().chat.completions.create(
